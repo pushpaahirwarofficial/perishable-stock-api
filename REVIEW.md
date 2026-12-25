@@ -77,3 +77,20 @@ Below are the issues found in `placeOrder` and `priceFor`, prioritized by produc
 * **What is wrong:** Batches are sorted by `.sort({ harvestedAt: 1 })` (FIFO).
 * **What will actually happen in production:** A newer harvest with a shorter shelf life may expire before an older harvest, increasing spoilage and waste in the warehouse.
 * **Fix:** Sort by `.sort({ expiresAt: 1, harvestedAt: 1 })` (FEFO – First Expired, First Out) so soonest-expiring batches are allocated first.
+
+
+
+Part B
+
+# Perishable Stock & Order Allocation API
+
+Node.js + Express + MongoDB API for perishable stock batching, FEFO allocation, pricing with discount caps, idempotent ordering, 15-minute reservations, and immutable stock ledger reconciliation.
+
+## Prerequisites
+- Node.js v18+
+- MongoDB Replica Set (required for transactions)
+
+## Setup
+1. Install dependencies:
+   ```bash
+   npm install

@@ -1,0 +1,26 @@
+perishable-stock-api/
+├── src/
+│   ├── config/db.js
+│   ├── models/
+│   │   ├── Batch.js
+│   │   ├── Order.js
+│   │   ├── LedgerEntry.js
+│   │   └── IdempotencyKey.js
+│   ├── services/
+│   │   ├── pricingService.js
+│   │   ├── dateUtils.js
+│   │   └── orderService.js
+│   ├── routes/
+│   │   ├── batches.js
+│   │   ├── orders.js
+│   │   └── reconcile.js
+│   ├── jobs/
+│   │   └── releaseExpiredReservations.js
+│   └── app.js
+├── scripts/
+│   └── race.js
+├── tests/
+│   └── allocation.test.js
+├── .env
+├── server.js
+└── README.md
